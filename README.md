@@ -1,6 +1,6 @@
 # Document processor
 ## Подготовка базы данных
-   Убедитесь, что у вас запущен PostgreSQL. Создайте базу данных и обновите настройки в src/main/resources/application.yaml:
+Настройки бд:
 ```yaml
    spring:
      datasource:
