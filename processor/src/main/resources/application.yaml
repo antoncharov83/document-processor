@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: processor
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  datasource:
+    url: jdbc:postgresql://${DB_URL:localhost:5432/docs}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:1234}
+
+app:
+  batch-size: 50
+  workers:
+    submit-rate: 10000 # 10 ??????
+    approve-rate: 15000 # 15 ??????

@@ -1,0 +1,31 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+CREATE TABLE documents (
+    id BIGSERIAL PRIMARY KEY,
+    unique_number UUID NOT NULL UNIQUE DEFAULT uuid_generate_v4(),
+    title VARCHAR(255) NOT NULL,
+    author VARCHAR(100) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'DRAFT',
+    version BIGINT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_documents_status ON documents(status);
+
+CREATE TABLE approval_history (
+    id BIGSERIAL PRIMARY KEY,
+    document_id BIGINT NOT NULL,
+    initiator VARCHAR(100) NOT NULL,
+    action VARCHAR(20) NOT NULL,
+    comment TEXT,
+    timestamp TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_history_document FOREIGN KEY (document_id) REFERENCES documents (id) ON DELETE CASCADE
+);
+
+CREATE TABLE approval_registry (
+    id BIGSERIAL PRIMARY KEY,
+    document_id BIGINT NOT NULL,
+    approved_by VARCHAR(100) NOT NULL,
+    registered_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
